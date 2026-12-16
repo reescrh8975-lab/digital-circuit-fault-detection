@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Circuit Fault Detection System</title>
+
+    <link rel="stylesheet" href="style.css">
+<body>
+
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    ↑ Back to Top
+</button>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Digital Circuit Fault Detection System</h1>
+        <p>Logic Circuit Simulation & Verification Platform</p>
+    </header>
+    <nav class="navbar">
+    <a href="#">Home</a>
+    <a href="#simulator">Simulator</a>
+    <a href="#circuit">Circuit</a>
+    <a href="#fault">Fault Detection</a>
+    <a href="#report">Reports</a>
+    <a href="#history">History</a>
+    <a href="#about">About Project</a>
+    <a href="#developer">Developer</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+    <main class="container">
+
+        <!-- DASHBOARD STATISTICS -->
+        <div class="stats-grid">
+
+            <div class="dashboard-card">
+                <h3>Total Test Cases</h3>
+                <p id="totalTests">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Passed Tests</h3>
+                <p id="totalPassed">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Mismatches</h3>
+                <p id="totalFailed">0</p>
+            </div>
+
+        </div>
+
+
+        <!-- LOGIC GATE SIMULATOR -->
+        <section class="simulation-section" id="simulator">
+
+            <h2>Logic Gate Simulator</h2>
+
+            <div class="simulator-controls">
+
+                <label for="gate">Select Logic Gate</label>
+
+                <select id="gate">
+                    <option value="AND">AND</option>
+                    <option value="OR">OR</option>
+                    <option value="NOT">NOT</option>
+                    <option value="NAND">NAND</option>
+                    <option value="NOR">NOR</option>
+                    <option value="XOR">XOR</option>
+                    <option value="XNOR">XNOR</option>
+                </select>
+
+                <div class="input-grid">
+
+                    <div>
+                        <label for="inputA">Input A</label>
+
+                        <select id="inputA">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="inputB">Input B</label>
+
+                        <select id="inputB">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button id="simulateBtn">Simulate Circuit</button>
+
+                <button id="resetBtn">Reset System</button>
+
+            </div>
+
+            <!-- OUTPUT -->
+            <div id="result">
+
+                <h3>Simulation Output</h3>
+
+                <h2>Output: <span id="output">-</span></h2>
+
+                <p id="status">Waiting for simulation...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CIRCUIT VISUALIZATION -->
+        <section class="circuit-section" id="circuit">
+
+            <h2>Circuit Visualization</h2>
+
+            <div id="circuitDiagram">
+                <p>Select a gate and click Simulate to view the circuit.</p>
+            </div>
+
+        </section>
+
+
+        <!-- TRUTH TABLE -->
+        <section class="truth-table-section">
+
+            <h2>Automatic Truth Table</h2>
+
+            <button id="tableBtn">Generate Truth Table</button>
+
+            <div id="truthTable"></div>
+
+        </section>
+
+
+        <!-- FAULT DETECTION -->
+        <section class="fault-section" id="fault">
+
+            <h2>Fault Detection Analysis</h2>
+
+            <label for="expectedOutput">Expected Output</label>
+
+            <select id="expectedOutput">
+                <option value="0">0</option>
+                <option value="1">1</option>
+            </select>
+
+            <button id="faultBtn">Detect Fault</button>
+
+            <div id="faultResult"></div>
+
+            <div id="faultIndicator" class="fault-indicator">
+                System Status: Waiting
+            </div>
+
+        </section>
+
+
+        <!-- TEST REPORT -->
+        <section class="report-section" id="report">
+
+            <h2>Automated Test Report</h2>
+
+            <label for="faultModel">Select Fault Model</label>
+
+            <select id="faultModel">
+
+                <option value="none">No Fault</option>
+                <option value="stuck0">Output Stuck at 0</option>
+                <option value="stuck1">Output Stuck at 1</option>
+
+            </select>
+
+            <button id="reportBtn">Generate Test Report</button>
+
+            <button id="downloadBtn">Download Test Report</button>
+
+            <div id="testReport"></div>
+
+            <div id="faultPercentage"></div>
+
+        </section>
+
+
+        <!-- TEST HISTORY -->
+        <section class="history-section" id="history">
+
+            <h2>Test History</h2>
+
+            <div class="history-filter">
+
+                <label for="historySearch">Search Test History</label>
+
+                <input
+                    type="text"
+                    id="historySearch"
+                    placeholder="Search gate name..."
+                >
+
+            </div>
+
+            <button id="clearHistoryBtn">Clear Test History</button>
+
+            <div id="testHistory">
+                <p>No tests performed yet.</p>
+            </div>
+
+        </section>
+
+
+        <!-- GATE SUMMARY -->
+        <section class="summary-section">
+
+            <h2>Gate-wise Test Summary</h2>
+
+            <div id="gateSummary">
+                <p>No gate tests recorded yet.</p>
+            </div>
+
+        </section>
+    <section class="project-info" id="about">
+    <h2>About The Project</h2>
+
+    <p>
+        Digital Circuit Fault Detection System is designed
+        to simulate digital logic gates and identify
+        incorrect circuit outputs through logical verification.
+    </p>
+
+    <h3>Project Objectives</h3>
+    <ul>
+        <li>Simulate different digital logic gates.</li>
+        <li>Verify expected and actual outputs.</li>
+        <li>Identify logic circuit faults.</li>
+        <li>Generate automated test reports.</li>
+    </ul>
+
+    <h3>Applications</h3>
+    <ul>
+        <li>Digital Electronics Laboratory</li>
+        <li>Logic Circuit Testing</li>
+        <li>Educational Simulation</li>
+        <li>Digital System Verification</li>
+    </ul>
+</section>
+<section class="contact-section" id="contact">
+    <h2>Contact</h2>
+
+    <div class="contact-card">
+        <p><strong>Name:</strong> Reena S</p>
+        <p><strong>Department:</strong> Electronics and Communication Engineering</p>
+        <p><strong>Email:</strong>
+            <a href="mailto:reescrh8975@gmail.com">reescrh8975@gmail.com</a>
+        </p>
+        <p><strong>GitHub:</strong>
+            <a href="https://github.com/reescrh8975-lab" target="_blank">Visit GitHub</a>
+        </p>
+        <p><strong>LinkedIn:</strong>
+            <a href="https://linkedin.com/in/reena-s-47a141399" target="_blank">Visit LinkedIn</a>
+        </p>
+    </div>
+</section>
+<section class="developer-section" id="developer">
+    <h2>About Developer</h2>
+
+    <div class="developer-card">
+        <h3>Reena S</h3>
+        <p>Electronics and Communication Engineering</p>
+        <p>VSB College of Engineering Technical Campus</p>
+        <p>Project: Digital Circuit Fault Detection System</p>
+        <p>Academic Year: 2026–2027</p>
+    </div>
+</section>
+    </main>
+    <footer>
+    <h3>Digital Circuit Fault Detection System</h3>
+    <p>Logic Circuit Simulation & Verification Platform</p>
+    <p>Developed by Reena S | ECE</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
