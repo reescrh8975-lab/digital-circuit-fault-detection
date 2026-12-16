@@ -25,6 +25,19 @@ AND | OR | NOT | NAND | NOR | XOR | XNOR
 
 ## Live Demo
 https://reescrh8975-lab.github.io/digital-circuit-fault-detection/
+## Project Screenshots
+
+### Home Page
+![Home Page](home.png)
+
+### Logic Gate Simulator
+![Logic Gate Simulator](simulator.png)
+
+### Circuit Visualization
+![Circuit Visualization](circuit.png)
+
+### Fault Detection Report
+![Fault Detection Report](report.png)
 
 ## Project Domain
 Digital Electronics and Digital System Design
